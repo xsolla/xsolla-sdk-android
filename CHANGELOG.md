@@ -5,6 +5,28 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.5] - 02-12-2026
+
+### Added
+
+- `LoginXsollaId.Args.withScope(XsollaIdScope)` asks Xsolla ID for the `email`, `profile` and `phone` scopes and for custom scopes (`XsollaIdCustomScope`), on top of the default `openid offline`, which stays unchanged. The Xsolla ID client must be registered for each scope
+- `XsollaIdUserInfo.getPhoneNumber()` and `XsollaIdUserInfo.isPhoneNumberVerified()` return the user's phone number and whether it is verified, with the `phone` scope
+- `LoginXsollaId.signOut(Context, LoginXsollaId.Args, LoginXsollaId.SignOutOptions, Consumer<Either<Error, Unit>>)`: with `SignOutOptions.withRevokeEnabled(false)` it signs the user out of this app only and does not revoke the Xsolla ID refresh token. The revoke can also end the user's Xsolla ID session in the browser and Custom Tabs, and so in other apps on the device, possibly with a delay. Without it, the next sign-in, in this app too, reuses that session without asking for credentials. The 3-argument `signOut` and `SignOutOptions.getDefault()` still revoke, and this app's next sign-in then asks for credentials
+
+### Changed
+
+- A `LoginXsollaId` sign-in that the redirect answers with an error now reports its `error_description` in the error
+- Custom Tabs (sign-in and payments) open in the user's default browser when it supports them, so the page sees that browser's sign-ins, instead of whichever supporting browser the system lists first
+- The SDK no longer declares a portrait orientation in the manifest it merges into the app, so Google Play no longer treats the app as requiring portrait. SDK screens still open in portrait, also when the app sets another orientation for `ProxyActivity` in its own manifest
+
+### Fixed
+
+- A field the server sends as JSON `null` is treated as absent instead of as the text `"null"`: a purchase's custom parameters no longer carry the value `"null"`, and a sign-in whose response carries a `null` token fails instead of signing in with the token `"null"`
+- `LoginXsollaId.refreshToken` and `LoginXsollaId.start` no longer open the sign-in page when the user signs out during a renewal
+- A renewal that starts just as another one ends now renews instead of answering the earlier result
+- `LoginXsollaId.refreshToken` and `LoginXsollaId.start` with several client ids no longer use or renew a session saved for another client id
+- A session token a server refused is renewed instead of reused, even when a renewal answers that same token again
+
 ## [3.1.4] - 20-11-2026
 
 ### Changed
