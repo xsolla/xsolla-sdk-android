@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.6] - 02-12-2026
+
+### Added
+
+- `XsollaIdScope.ofNone()` builds a scope without `openid offline`, and `withOpenIdRequested(boolean)` / `withOfflineRequested(boolean)` add or drop them; a `LoginXsollaId` call given a scope with no token fails at once
+- `XsollaIdScope.includes(XsollaIdScope)` tells whether a scope asks for every scope token of another
+
+### Changed
+
+- An Xsolla ID sign-in also asks for the scope the saved session of the same client id was granted, so a narrower sign-in, the billing client's included, no longer narrows the session; only a sign-out does
+
 ## [3.1.5] - 02-12-2026
 
 ### Added
