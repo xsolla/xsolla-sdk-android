@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.8] - 04-12-2026
+
+### Changed
+
+- A `LoginXsollaId` start in `OpenMode.Silent` made while another `OpenMode.Silent` start for the same client id runs now waits for it and answers its result, instead of failing at once
+
 ## [3.1.7] - 04-12-2026
 
 ### Fixed
