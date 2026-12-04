@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.7] - 04-12-2026
+
+### Fixed
+
+- A `LoginXsollaId` or `LoginXsollaWidget` sign-in in a Custom Tab no longer reports a cancel when Xsolla ID or the widget redirects back before showing a page, as it does when the user is already signed in to Xsolla ID in the browser. When the user leaves the Custom Tab without signing in, the cancel now comes about a second after the return
+
 ## [3.1.6] - 02-12-2026
 
 ### Added
