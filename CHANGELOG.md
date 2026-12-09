@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.9] - 09-12-2026
+
+### Changed
+
+- An Xsolla ID sign-in in the browser fails, and saves no session, when its ID token was not issued to this client id, does not belong to this sign-in, or has expired by the server's clock
+- A `LoginXsollaId` renewal (`refreshToken`, `renewRejectedToken`, or a `start` that renews the saved session) checks the new ID token the same way, and that it names the same user; if it fails, the saved session is discarded and the call fails
+
 ## [3.1.8] - 04-12-2026
 
 ### Changed
