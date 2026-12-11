@@ -3,8 +3,8 @@
   <groupId>com.xsolla.android</groupId>
   <artifactId>mobile</artifactId>
   <versioning>
-    <latest>3.1.9</latest>
-    <release>3.1.9</release>
+    <latest>3.1.10</latest>
+    <release>3.1.10</release>
     <versions>
       <version>3.0.35</version>
       <version>3.0.36</version>
@@ -44,7 +44,8 @@
       <version>3.1.7</version>
       <version>3.1.8</version>
       <version>3.1.9</version>
+      <version>3.1.10</version>
     </versions>
-    <lastUpdated>20261209132725</lastUpdated>
+    <lastUpdated>20261211133651</lastUpdated>
   </versioning>
 </metadata>

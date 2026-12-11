@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+## [3.1.10] - 11-12-2026
+
+### Added
+
+- `LoginXsollaPassword` signs a user in to Xsolla Login with a username or email and a password from the app's own form, with no UI from the SDK: `signIn`, `restore` (answers the saved session on the next app start), `refreshToken` and `signOut`. The failures an app can act on are its constants, compared with `==`: `WRONG_USERNAME_OR_PASSWORD`, `ACCOUNT_NOT_CONFIRMED`, `ACCOUNT_BANNED`, `CAPTCHA_REQUIRED`, `AUTHENTICATION_DISABLED` and `SIGN_IN_REQUIRED`
+
 ## [3.1.9] - 09-12-2026
 
 ### Changed
