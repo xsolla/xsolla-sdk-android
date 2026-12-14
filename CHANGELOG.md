@@ -5,7 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [3.1.11] - 14-12-2026
+
+### Security
+
+- With `secretsObfuscated` on, `LoginXsollaPassword.signIn` logs the password as its length alone (`<masked, N chars>`). It used to log the password's last 12 characters, or a hash of a password under 16 characters
+
+### Fixed
+
+- `LoginXsollaPassword.restore` and `refreshToken` answer `SIGN_IN_REQUIRED` only once no saved session remains. A refresh the server answered but the SDK could not read, such as an empty or cut-off reply, now discards the session, as a rejected refresh token does. A refusal that says nothing about the session, such as a gateway's `403`, now keeps the session and answers that error. Both used to answer `SIGN_IN_REQUIRED` with the session still saved
+- Every OAuth2 sign-in mode discards its saved session after a refresh the server answered but the SDK could not read, since the server has already rotated the refresh token. The next call signs in instead of retrying a spent token
+- `launchBillingFlow` shows Pay Station's own close button when a payment set to open in Custom Tabs opens in WebView because no Custom Tabs browser is available. It used to show none, leaving the system Back button as the only way out. A payment that falls back from TWA to Custom Tabs no longer shows Pay Station's close button next to the browser's own
 
 ## [3.1.10] - 11-12-2026
 
